@@ -1,0 +1,1437 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixie Pop | Cute & Creative DIY Plaster Painting Kits</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            pixie: {
+              blush: '#FFF5F7',
+              cream: '#FFFDF9',
+              pink: '#EC4899',
+              rose: '#F43F5E',
+              lightPink: '#FCE7F3',
+              yellow: '#FEF3C7',
+              mint: '#D1FAE5',
+              lavender: '#EDE9FE',
+              plum: '#4A1D36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Cute dotted background pattern */
+    .bg-polka {
+      background-color: #FFF5F7;
+      background-image: radial-gradient(#FBCFE8 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-pixie-cream text-stone-800 font-sans antialiased selection:bg-pink-500 selection:text-white">
+
+  <!-- Top Announcement Banner -->
+  <div class="bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold tracking-wide shadow-xs">
+    <span>✨ Cute & Creative DIY Plaster Painting Kits | Free Delivery on Orders Above ₹299! ✨</span>
+  </div>
+
+  <!-- Sticky Glassmorphism Navbar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-pink-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        
+        <!-- Pixie Pop Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-pink-200 to-rose-300 border-2 border-white shadow-md flex items-center justify-center group-hover:rotate-6 transition-transform">
+            <!-- Cute Mini Bear & Palette SVG Logo -->
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+              <circle cx="18" cy="18" r="8" fill="#FDE68A" stroke="#78350F" stroke-width="3"/>
+              <circle cx="46" cy="18" r="8" fill="#FDE68A" stroke="#78350F" stroke-width="3"/>
+              <circle cx="32" cy="34" r="20" fill="#FEF3C7" stroke="#78350F" stroke-width="3"/>
+              <circle cx="25" cy="31" r="2.5" fill="#451A03"/>
+              <circle cx="39" cy="31" r="2.5" fill="#451A03"/>
+              <circle cx="20" cy="36" r="3" fill="#F472B6" opacity="0.65"/>
+              <circle cx="44" cy="36" r="3" fill="#F472B6" opacity="0.65"/>
+              <ellipse cx="32" cy="37" rx="4" ry="3" fill="#F59E0B"/>
+              <path d="M28 42C29.5 44 34.5 44 36 42" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-pixie-plum block leading-none">Pixie Pop</span>
+            <span class="text-[11px] font-semibold text-pink-500 tracking-wide block mt-0.5">@pixiepopofficial_</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-600">
+          <a href="#catalog" class="hover:text-pink-600 transition">Shop Kits</a>
+          <a href="#whats-inside" class="hover:text-pink-600 transition">What's Inside</a>
+          <a href="#how-to-order" class="hover:text-pink-600 transition">How to Order</a>
+          <a href="#contact" class="hover:text-pink-600 transition">Contact</a>
+        </nav>
+
+        <!-- Search Bar, Instagram & Cart Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-56">
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Search bear, bunny, car..." 
+              oninput="handleSearch(this.value)"
+              class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-pink-50/80 border border-pink-200/80 focus:border-pink-400 focus:bg-white rounded-full outline-none transition placeholder-stone-400"
+            />
+            <i class="fa-solid fa-magnifying-glass text-pink-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
+
+          <!-- Instagram Link Button -->
+          <a 
+            href="https://instagram.com/pixiepopofficial_" 
+            target="_blank" 
+            rel="noopener"
+            aria-label="Follow Pixie Pop on Instagram"
+            class="hidden sm:flex w-10 h-10 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 items-center justify-center border border-pink-200/70 transition shrink-0"
+          >
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+
+          <!-- Cart Trigger Button -->
+          <button 
+            onclick="toggleCart(true)" 
+            aria-label="Open Cart"
+            class="relative px-3.5 py-2.5 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-semibold text-sm shadow-md shadow-pink-500/20 transition flex items-center gap-2 shrink-0"
+          >
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="hidden sm:inline text-xs font-bold">Cart</span>
+            <span 
+              id="cart-badge" 
+              class="bg-amber-300 text-pixie-plum text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-xs transition-transform"
+            >0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-polka border-b border-pink-100 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-200 text-pink-600 text-xs font-bold shadow-xs">
+            <span>🧸🎨 Starting at just ₹99 • Handcrafted in India</span>
+          </div>
+          
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] text-pixie-plum leading-[1.15]">
+            Unbox Creativity, Paint Your Own <span class="text-pink-500 underline decoration-amber-300 decoration-4 underline-offset-4">Cute Keepsakes!</span>
+          </h1>
+          
+          <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Adorable plaster figurines—bears, bunnies, seashells, flowers & toy cars—paired with vibrant paints, brushes, and aesthetic packaging. Perfect for relaxing art dates, kids' activities, and birthday return gifts!
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a 
+              href="#catalog" 
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            >
+              <span>Shop DIY Kits (₹99 – ₹299)</span>
+              <i class="fa-solid fa-sparkles text-amber-200"></i>
+            </a>
+            <a 
+              href="https://wa.me/919354280549?text=Hi%20Pixie%20Pop!%20I%20want%20to%20order%20Cute%20DIY%20Plaster%20Painting%20Kits." 
+              target="_blank" 
+              rel="noopener"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-200 font-bold text-sm transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Delivery Highlights -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-semibold text-stone-600">
+            <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-full border border-pink-100">
+              <i class="fa-solid fa-truck-fast text-pink-500"></i> Free Delivery Above ₹299
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-full border border-pink-100">
+              <i class="fa-solid fa-gift text-amber-500"></i> Bulk Return Gift Orders Welcome
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual Preview Card (Inspired by @pixiepopofficial_ Reels) -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-sm animate-float">
+            <div class="absolute -inset-3 bg-gradient-to-tr from-pink-200 via-amber-200 to-purple-200 rounded-[2rem] blur-lg opacity-75"></div>
+            
+            <div class="relative bg-white p-5 rounded-[2rem] shadow-xl border-2 border-pink-100">
+              <!-- Top Ribbon -->
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                  ✨ Instagram Viral Kit
+                </span>
+                <a href="https://instagram.com/pixiepopofficial_" target="_blank" rel="noopener" class="text-xs font-bold text-pink-500 hover:underline">
+                  @pixiepopofficial_
+                </a>
+              </div>
+
+              <!-- Custom Illustrated Hero Kit Showcase -->
+              <div class="rounded-2xl bg-gradient-to-b from-pink-50 to-amber-50/60 border border-pink-100 p-4 flex items-center justify-center">
+                <svg class="w-full h-52" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Clear Gift Bag Outline -->
+                  <rect x="45" y="12" width="230" height="196" rx="18" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="3"/>
+                  <rect x="57" y="24" width="206" height="172" rx="12" fill="#FFFDF9" stroke="#FBCFE8" stroke-width="2" stroke-dasharray="6 4"/>
+                  <!-- Pink Crinkle Paper at bottom -->
+                  <path d="M62 175 Q80 162 98 175 T134 175 T170 175 T206 175 T256 175 L256 190 L62 190 Z" fill="#F472B6" opacity="0.45"/>
+                  <path d="M65 182 Q85 168 105 182 T145 182 T185 182 T225 182 T255 182" stroke="#EC4899" stroke-width="3" stroke-linecap="round"/>
+                  
+                  <!-- Paintbrush on Left -->
+                  <rect x="74" y="55" width="7" height="115" rx="3.5" fill="#374151"/>
+                  <rect x="73" y="45" width="9" height="14" rx="2" fill="#D1D5DB"/>
+                  <path d="M73 45 C73 32 82 32 82 45 Z" fill="#F59E0B"/>
+
+                  <!-- Seashell Plaster Figurine -->
+                  <g transform="translate(105, 34)">
+                    <path d="M24 4 C10 4 2 16 4 28 C6 36 14 40 24 40 C34 40 42 36 44 28 C46 16 38 4 24 4 Z" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <path d="M24 6 V38 M15 8 L19 37 M33 8 L29 37" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Flower Plaster Figurine -->
+                  <g transform="translate(94, 92)">
+                    <circle cx="18" cy="10" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="10" cy="18" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="26" cy="18" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="13" cy="27" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="23" cy="27" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="18" cy="19" r="5" fill="#E5E7EB"/>
+                  </g>
+
+                  <!-- Cute Teddy Bear Plaster Figurine -->
+                  <g transform="translate(168, 92)">
+                    <circle cx="18" cy="14" r="9" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="54" cy="14" r="9" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <ellipse cx="36" cy="34" rx="23" ry="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <ellipse cx="36" cy="64" rx="25" ry="22" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                    <!-- Bear Eyes & Snout -->
+                    <circle cx="28" cy="31" r="2.2" fill="#9CA3AF"/>
+                    <circle cx="44" cy="31" r="2.2" fill="#9CA3AF"/>
+                    <ellipse cx="36" cy="37" rx="5" ry="3.5" fill="#E5E7EB"/>
+                    <!-- Bear Paws -->
+                    <circle cx="17" cy="74" r="8" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="55" cy="74" r="8" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+                  </g>
+
+                  <!-- Colorful Paint Pots -->
+                  <circle cx="222" cy="54" r="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="184" cy="76" r="13" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="146" cy="96" r="13" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="122" cy="134" r="13" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="102" cy="164" r="12" fill="#1F2937" stroke="#FFFFFF" stroke-width="2.5"/>
+                </svg>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between">
+                <div>
+                  <h2 class="font-display font-bold text-pixie-plum text-lg">Deluxe Bear & Shell Kit</h2>
+                  <p class="text-xs text-stone-500">4 Plaster Molds + 5 Paints + Brush</p>
+                </div>
+                <button 
+                  onclick="addToCart(3, 'Standard Pack', 1)"
+                  class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-sm transition"
+                >
+                  Add • ₹199
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    
+    <!-- Header & Category Filter Tabs -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Pocket-Friendly Art Kits</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-pixie-plum mt-1">Our Cute DIY Kits (₹99 – ₹299)</h2>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-pink-500 text-white shadow-sm">
+          All Kits
+        </button>
+        <button onclick="setCategory('Mini Kits')" data-cat="Mini Kits" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-white text-stone-600 border border-pink-200 hover:border-pink-400">
+          Mini Kits (₹99)
+        </button>
+        <button onclick="setCategory('Duo Kits')" data-cat="Duo Kits" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-white text-stone-600 border border-pink-200 hover:border-pink-400">
+          Duo Kits
+        </button>
+        <button onclick="setCategory('Deluxe Kits')" data-cat="Deluxe Kits" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-white text-stone-600 border border-pink-200 hover:border-pink-400">
+          Deluxe Kits
+        </button>
+        <button onclick="setCategory('Gift Boxes')" data-cat="Gift Boxes" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-white text-stone-600 border border-pink-200 hover:border-pink-400">
+          Gift Boxes & Party
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Search/Filter Notice -->
+    <div id="filter-notice" class="hidden mb-6 flex items-center justify-between bg-pink-50 border border-pink-200 px-4 py-2.5 rounded-2xl text-xs sm:text-sm">
+      <span id="filter-notice-text" class="font-semibold text-pixie-plum"></span>
+      <button onclick="resetFilters()" class="text-pink-600 font-bold hover:underline">Reset</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-3xl border-2 border-dashed border-pink-200">
+      <div class="text-4xl mb-3">🧸</div>
+      <h3 class="font-display font-bold text-lg text-pixie-plum">No kits matched your search!</h3>
+      <p class="text-xs sm:text-sm text-stone-500 mt-1 mb-4">Try searching for "Teddy", "Bunny", "Shell", or "Vehicle".</p>
+      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-pink-500 text-white text-xs font-bold hover:bg-pink-600 transition">
+        View All DIY Kits
+      </button>
+    </div>
+
+  </main>
+
+  <!-- "What's Inside Every Kit" Highlight Section -->
+  <section id="whats-inside" class="bg-pink-50/70 border-y border-pink-100 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Crafted With Love</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-pixie-plum mt-1">What's Inside Every Pixie Pop Kit?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-pink-100 shadow-xs text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-shapes"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-pixie-plum">Smooth Handcrafted Molds</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Bubble-free, smooth white plaster figurines (bears, bunnies, shells, cars & flowers) ready to paint right out of the pack.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-pink-100 shadow-xs text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-pixie-plum">Non-Toxic Washable Paints</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Kid-safe, vibrant & pastel tempera paint pots paired with fine-tip brushes so you don't need any extra supplies.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-pink-100 shadow-xs text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-pixie-plum">Gift-Ready Cute Packaging</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Packed with colorful crinkle filler in clear pouches or boxes—ideal for birthdays, return gifts, and cozy weekends.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple 3-Step How to Order Section -->
+  <section id="how-to-order" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="bg-gradient-to-r from-amber-50 via-pink-50 to-purple-50 rounded-3xl p-6 sm:p-10 border border-pink-200/70">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-pixie-plum">How to Order in 30 Seconds</h2>
+        <p class="text-xs sm:text-sm text-stone-600 mt-1">No complicated sign-ups—order directly via WhatsApp or Instagram DM!</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div class="bg-white/90 p-5 rounded-2xl border border-pink-100">
+          <span class="w-8 h-8 rounded-full bg-pink-500 text-white font-bold text-sm inline-flex items-center justify-center mb-3">1</span>
+          <h3 class="font-display font-bold text-pixie-plum text-base">Pick Your Kits</h3>
+          <p class="text-xs text-stone-500 mt-1">Add kits worth ₹99–₹299 to your cart. Orders above ₹299 get FREE delivery!</p>
+        </div>
+        <div class="bg-white/90 p-5 rounded-2xl border border-pink-100">
+          <span class="w-8 h-8 rounded-full bg-pink-500 text-white font-bold text-sm inline-flex items-center justify-center mb-3">2</span>
+          <h3 class="font-display font-bold text-pixie-plum text-base">Enter Address</h3>
+          <p class="text-xs text-stone-500 mt-1">Fill in your delivery pincode & choose UPI or Cash on Delivery.</p>
+        </div>
+        <div class="bg-white/90 p-5 rounded-2xl border border-pink-100">
+          <span class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold text-sm inline-flex items-center justify-center mb-3">3</span>
+          <h3 class="font-display font-bold text-pixie-plum text-base">Confirm on WhatsApp</h3>
+          <p class="text-xs text-stone-500 mt-1">Tap "Order on WhatsApp" to send your pre-filled order straight to +91 93542 80549.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-pixie-plum text-pink-100 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-pink-900/60">
+        
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🧸</span>
+            <span class="font-display font-bold text-2xl text-white">Pixie Pop</span>
+          </div>
+          <p class="text-xs sm:text-sm text-pink-200/80 leading-relaxed">
+            Cute & Creative DIY Plaster Painting Kits made with love. Bringing colors, creativity, and smiles to your doorstep.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a 
+              href="https://instagram.com/pixiepopofficial_" 
+              target="_blank" 
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition"
+            >
+              <i class="fa-brands fa-instagram"></i>
+              <span>@pixiepopofficial_</span>
+            </a>
+            <a 
+              href="https://wa.me/919354280549" 
+              target="_blank" 
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Chat Now</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Delivery & Order Policy -->
+        <div class="space-y-2.5">
+          <h4 class="font-display font-bold text-white text-base">Shipping & Order Info</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-pink-200/85">
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-amber-300"></i>
+              <span><strong>FREE Delivery</strong> on all orders above ₹299!</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-pink-400"></i>
+              <span>Orders ₹299 & below: Delivery charges apply as per distance.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-gift text-amber-300"></i>
+              <span>Custom bulk pricing for birthday return gifts.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div class="space-y-2.5">
+          <h4 class="font-display font-bold text-white text-base">Direct Order & Support</h4>
+          <p class="text-xs sm:text-sm text-pink-200/85">
+            Have a custom theme request or bulk inquiry? Reach us anytime:
+          </p>
+          <p class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+            <a href="https://wa.me/919354280549" target="_blank" rel="noopener" class="hover:underline">+91 93542 80549</a>
+          </p>
+          <p class="text-sm font-bold text-pink-200 flex items-center gap-2">
+            <i class="fa-brands fa-instagram text-pink-400 text-lg"></i>
+            <a href="https://instagram.com/pixiepopofficial_" target="_blank" rel="noopener" class="hover:underline">instagram.com/pixiepopofficial_</a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 text-center text-xs text-pink-300/70">
+        <p>© 2026 Pixie Pop (@pixiepopofficial_). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       QUICK-VIEW PRODUCT MODAL
+       ========================================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-pink-100 animate-pop relative max-h-[90vh] flex flex-col sm:flex-row">
+      
+      <button 
+        onclick="closeQuickView()" 
+        aria-label="Close modal"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-pink-50 text-stone-700 flex items-center justify-center shadow-md transition"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Visual Illustration / Image -->
+      <div class="sm:w-1/2 bg-gradient-to-br from-pink-50 to-amber-50 p-6 flex items-center justify-center relative">
+        <div id="qv-visual" class="w-full max-w-[230px]"></div>
+        <span id="qv-tag" class="absolute top-3.5 left-3.5 bg-pink-500 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+      </div>
+
+      <!-- Details -->
+      <div class="sm:w-1/2 p-6 overflow-y-auto flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div>
+            <span id="qv-category" class="text-[11px] font-bold uppercase tracking-wider text-pink-500"></span>
+            <h3 id="qv-title" class="font-display font-bold text-xl text-pixie-plum mt-0.5"></h3>
+          </div>
+
+          <div class="flex items-baseline gap-2">
+            <span id="qv-price" class="font-display font-bold text-2xl text-pixie-plum"></span>
+            <span id="qv-old-price" class="text-xs text-stone-400 line-through"></span>
+          </div>
+
+          <!-- What's Inside the Box -->
+          <div class="bg-pink-50/70 p-3.5 rounded-2xl border border-pink-100">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-pink-600 mb-1.5">✨ What's Inside the Box:</p>
+            <p id="qv-includes" class="text-xs text-stone-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Variant Selector -->
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1.5">Choose Option</label>
+            <div id="qv-variants" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Quantity Picker -->
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1.5">Quantity</label>
+            <div class="inline-flex items-center border border-pink-200 rounded-xl bg-pink-50/50">
+              <button onclick="updateQvQty(-1)" class="w-9 h-9 flex items-center justify-center text-stone-700 font-bold">−</button>
+              <span id="qv-qty" class="w-9 text-center font-bold text-sm">1</span>
+              <button onclick="updateQvQty(1)" class="w-9 h-9 flex items-center justify-center text-stone-700 font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          id="qv-add-btn"
+          class="w-full py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/20 transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span>Add to Cart</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SLIDE-OUT SHOPPING CART DRAWER
+       ========================================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-stone-950/50 backdrop-blur-xs transition-opacity"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    
+    <!-- Header -->
+    <div class="p-5 border-b border-pink-100 flex items-center justify-between bg-pixie-blush">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🛍️</span>
+        <h3 class="font-display font-bold text-lg text-pixie-plum">Your Pixie Cart (<span id="drawer-count">0</span>)</h3>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-white hover:bg-pink-100 text-stone-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Dynamic Free Delivery Progress Bar (Unlocks strictly above ₹299) -->
+    <div id="shipping-banner" class="px-5 py-3.5 bg-amber-50 border-b border-amber-200/70 transition-colors">
+      <p id="shipping-msg" class="text-xs font-bold text-amber-900 mb-1.5">
+        Add ₹300 more for FREE Delivery!
+      </p>
+      <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-amber-200/60">
+        <div id="shipping-bar" class="h-full bg-pink-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div id="cart-footer" class="p-5 border-t border-pink-100 bg-pixie-blush space-y-3.5 hidden">
+      <div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>Items Subtotal</span>
+          <span id="cart-subtotal" class="font-bold text-stone-900">₹0</span>
+        </div>
+        <div class="flex justify-between items-start text-stone-600 gap-2">
+          <span class="shrink-0">Delivery Charge</span>
+          <span id="cart-delivery-note" class="font-bold text-right text-amber-700">As per distance (confirmed on WhatsApp)</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-bold text-pixie-plum pt-2 border-t border-pink-200/70">
+          <span>Items Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <button 
+        onclick="openCheckout()" 
+        class="w-full py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition flex items-center justify-center gap-2"
+      >
+        <span>Proceed to Order</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ==========================================
+       CHECKOUT & WHATSAPP ORDER MODAL
+       ========================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-pink-100 animate-pop max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-pixie-blush">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">✨</span>
+          <h3 class="font-display font-bold text-lg text-pixie-plum">Complete Your Pixie Pop Order</h3>
+        </div>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-100 text-stone-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        <form id="checkout-form" onsubmit="submitWhatsAppOrder(event)" class="space-y-4">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
+              <input type="text" id="cust-name" required placeholder="e.g. Ananya Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 text-sm focus:border-pink-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Phone / WhatsApp *</label>
+              <input type="tel" id="cust-phone" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 text-sm focus:border-pink-500 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Full Delivery Address & Pincode *</label>
+            <textarea id="cust-address" required rows="2" placeholder="House/Flat No., Area, City, State & Pincode (for distance delivery calculation)" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 text-sm focus:border-pink-500 outline-none"></textarea>
+          </div>
+
+          <!-- Payment Mode -->
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">Preferred Payment Mode *</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="payment-mode" value="UPI / GPay / Paytm" checked class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-pink-100 peer-checked:border-pink-500 peer-checked:bg-pink-50/70 transition flex items-center gap-2">
+                  <i class="fa-solid fa-qrcode text-pink-500"></i>
+                  <span class="text-xs font-bold text-stone-800">UPI / GPay / Paytm</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="payment-mode" value="Cash on Delivery (COD)" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-pink-100 peer-checked:border-pink-500 peer-checked:bg-pink-50/70 transition flex items-center gap-2">
+                  <i class="fa-solid fa-money-bill-wave text-emerald-600"></i>
+                  <span class="text-xs font-bold text-stone-800">Cash on Delivery</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Order Summary Box -->
+          <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-200/70 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Order Summary</span>
+              <span id="checkout-order-id" class="text-[11px] font-bold bg-white px-2.5 py-0.5 rounded-full text-stone-600 border border-pink-100"></span>
+            </div>
+            <div id="checkout-items-list" class="space-y-1 text-xs text-stone-700 max-h-24 overflow-y-auto"></div>
+            <div class="pt-2 border-t border-pink-200/70 space-y-1 text-xs">
+              <div class="flex justify-between">
+                <span class="text-stone-600">Items Subtotal:</span>
+                <span id="checkout-subtotal" class="font-bold text-stone-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-stone-600">Delivery:</span>
+                <span id="checkout-delivery" class="font-bold"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary WhatsApp Order Button -->
+          <button 
+            type="submit" 
+            class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Order on WhatsApp (+91 93542 80549)</span>
+          </button>
+
+          <!-- Secondary Options: Copy Order Details & Instagram DM -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button 
+              type="button" 
+              onclick="copyOrderDetails()"
+              class="py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Order Details</span>
+            </button>
+            <a 
+              href="https://instagram.com/pixiepopofficial_" 
+              target="_blank" 
+              rel="noopener"
+              onclick="copyOrderDetails()"
+              class="py-2.5 px-3 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs transition flex items-center justify-center gap-1.5 text-center"
+            >
+              <i class="fa-brands fa-instagram"></i>
+              <span>Order via Instagram DM</span>
+            </a>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-pixie-plum text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold border border-pink-400/30">
+      <span>🧸</span>
+      <span id="toast-msg">Added to cart!</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT STOREFRONT ENGINE
+       ========================================== -->
+  <script>
+    // Store Configuration
+    const WHATSAPP_NUMBER = "919354280549";
+    const FREE_DELIVERY_MIN = 299; // Strictly FREE above ₹299 (> 299)
+
+    // Product Catalog (All priced between ₹99 and ₹299)
+    // TIP: Paste any real product photo URL into `image: "..."` to replace the custom SVG illustration!
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Mini Teddy DIY Paint Kit",
+        category: "Mini Kits",
+        tag: "Bestseller",
+        price: 99,
+        oldPrice: 149,
+        image: "", // Optional: Paste real photo URL here
+        includes: "1 Cute Teddy Bear plaster figurine, 3 primary/pastel paint pots, 1 fine brush, and signature pink crinkle paper in a clear gift pouch.",
+        variants: ["Primary Colors", "Pastel Shades"],
+        svgType: "mini-teddy"
+      },
+      {
+        id: 2,
+        title: "Bunny & Bear Duo Paint Kit",
+        category: "Duo Kits",
+        tag: "Popular",
+        price: 149,
+        oldPrice: 199,
+        image: "",
+        includes: "1 Bunny + 1 Teddy Bear plaster figurine, 3 pastel paint pots (mint, pink, beige), and 2 paintbrushes in a clear display pack.",
+        variants: ["Pastel Trio (Mint/Pink/Beige)", "Bright Trio"],
+        svgType: "bunny-bear"
+      },
+      {
+        id: 3,
+        title: "Deluxe Bear, Shell & Flower DIY Kit",
+        category: "Deluxe Kits",
+        tag: "Fan Favorite",
+        price: 199,
+        oldPrice: 269,
+        image: "",
+        includes: "4 plaster figurines (Teddy Bear, Seashell, Flower, Candy), 5 vibrant paint pots, 1 paintbrush, and pink crinkle filler.",
+        variants: ["Standard Pack", "With Extra Glitter Pot"],
+        svgType: "deluxe-bear"
+      },
+      {
+        id: 4,
+        title: "Vehicle Fleet Creative Gift Box",
+        category: "Gift Boxes",
+        tag: "Free Delivery",
+        price: 299,
+        oldPrice: 399,
+        image: "",
+        includes: "Multiple cute car & truck plaster figurines, 6 paint pots, 2 brushes, and kraft crinkle filler packed in a sturdy gift box.",
+        variants: ["6 Cars Gift Box", "Mixed Vehicles + Dino Box"],
+        svgType: "vehicle-box"
+      },
+      {
+        id: 5,
+        title: "Birthday Return Gift Mini Pack (Set of 2)",
+        category: "Gift Boxes",
+        tag: "Great for Gifting",
+        price: 189,
+        oldPrice: 249,
+        image: "",
+        includes: "2 individually packed Mini Teddy or Seashell DIY kits with paints & brushes—ideal for kids' birthday party favors.",
+        variants: ["2× Teddy Packs", "1 Teddy + 1 Seashell Pack"],
+        svgType: "party-pack"
+      }
+    ];
+
+    // Custom Cute SVG Illustrations for Each Kit
+    function getKitSVG(type) {
+      switch (type) {
+        case "mini-teddy":
+          return `
+            <svg viewBox="0 0 220 170" class="w-full h-44" fill="none">
+              <rect x="35" y="10" width="150" height="150" rx="16" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2.5"/>
+              <path d="M42 142 Q65 130 88 142 T134 142 T178 142 L178 153 L42 153 Z" fill="#F472B6" opacity="0.4"/>
+              <!-- Teddy Bear -->
+              <circle cx="94" cy="48" r="9" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="130" cy="48" r="9" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="112" cy="68" rx="22" ry="19" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="112" cy="102" rx="25" ry="23" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="105" cy="65" r="2" fill="#9CA3AF"/>
+              <circle cx="119" cy="65" r="2" fill="#9CA3AF"/>
+              <ellipse cx="112" cy="71" rx="4.5" ry="3" fill="#E5E7EB"/>
+              <circle cx="93" cy="114" r="7.5" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="131" cy="114" r="7.5" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+              <!-- 3 Paint Pots -->
+              <circle cx="65" cy="136" r="10" fill="#EC4899" stroke="#FFF" stroke-width="2"/>
+              <circle cx="92" cy="136" r="10" fill="#FACC15" stroke="#FFF" stroke-width="2"/>
+              <circle cx="119" cy="136" r="10" fill="#3B82F6" stroke="#FFF" stroke-width="2"/>
+              <!-- Brush -->
+              <rect x="154" y="45" width="6" height="95" rx="3" fill="#4B5563"/>
+              <path d="M153 45 C153 33 161 33 161 45 Z" fill="#F59E0B"/>
+            </svg>`;
+        case "bunny-bear":
+          return `
+            <svg viewBox="0 0 220 170" class="w-full h-44" fill="none">
+              <rect x="28" y="10" width="164" height="150" rx="16" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2.5"/>
+              <!-- Bunny -->
+              <ellipse cx="68" cy="40" rx="5.5" ry="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="86" cy="40" rx="5.5" ry="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="77" cy="65" rx="18" ry="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="77" cy="95" rx="19" ry="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="71" cy="63" r="1.8" fill="#9CA3AF"/>
+              <circle cx="83" cy="63" r="1.8" fill="#9CA3AF"/>
+              <!-- Bear -->
+              <circle cx="112" cy="50" r="7.5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="142" cy="50" r="7.5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="127" cy="66" rx="19" ry="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="127" cy="95" rx="20" ry="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="121" cy="64" r="1.8" fill="#9CA3AF"/>
+              <circle cx="133" cy="64" r="1.8" fill="#9CA3AF"/>
+              <!-- 2 Brushes -->
+              <rect x="160" y="38" width="5" height="82" rx="2.5" fill="#1F2937"/>
+              <path d="M159 38 C159 28 166 28 166 38 Z" fill="#F59E0B"/>
+              <rect x="170" y="36" width="6" height="84" rx="3" fill="#2563EB"/>
+              <path d="M169 36 C169 25 177 25 177 36 Z" fill="#D97706"/>
+              <!-- 3 Pastel Pots -->
+              <circle cx="66" cy="136" r="12" fill="#A7F3D0" stroke="#D1D5DB" stroke-width="1.5"/>
+              <circle cx="106" cy="136" r="12" fill="#F472B6" stroke="#D1D5DB" stroke-width="1.5"/>
+              <circle cx="146" cy="136" r="12" fill="#D6D3D1" stroke="#D1D5DB" stroke-width="1.5"/>
+            </svg>`;
+        case "deluxe-bear":
+          return `
+            <svg viewBox="0 0 220 170" class="w-full h-44" fill="none">
+              <rect x="28" y="8" width="164" height="154" rx="16" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2.5"/>
+              <path d="M35 144 Q60 132 85 144 T135 144 T185 144 L185 155 L35 155 Z" fill="#EC4899" opacity="0.4"/>
+              <!-- Seashell -->
+              <path d="M88 22 C76 22 70 32 72 42 C74 48 80 51 88 51 C96 51 102 48 104 42 C106 32 100 22 88 22 Z" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <!-- Flower -->
+              <circle cx="72" cy="82" r="13" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- Bear -->
+              <circle cx="126" cy="76" r="7.5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="156" cy="76" r="7.5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="141" cy="92" rx="19" ry="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <ellipse cx="141" cy="120" rx="21" ry="19" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <!-- 5 Vibrant Pots -->
+              <circle cx="158" cy="38" r="11" fill="#2563EB" stroke="#FFF" stroke-width="2"/>
+              <circle cx="128" cy="54" r="10" fill="#FACC15" stroke="#FFF" stroke-width="2"/>
+              <circle cx="102" cy="72" r="10" fill="#EF4444" stroke="#FFF" stroke-width="2"/>
+              <circle cx="84" cy="108" r="10" fill="#16A34A" stroke="#FFF" stroke-width="2"/>
+              <circle cx="66" cy="134" r="10" fill="#1F2937" stroke="#FFF" stroke-width="2"/>
+              <!-- Brush -->
+              <rect x="44" y="34" width="5.5" height="106" rx="2.5" fill="#374151"/>
+              <path d="M43 34 C43 23 50 23 50 34 Z" fill="#F59E0B"/>
+            </svg>`;
+        case "vehicle-box":
+          return `
+            <svg viewBox="0 0 220 170" class="w-full h-44" fill="none">
+              <rect x="22" y="14" width="176" height="142" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+              <rect x="30" y="22" width="160" height="126" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+              <!-- Cute Car 1 -->
+              <g transform="translate(44, 34)">
+                <path d="M12 18 L18 6 H42 L48 18 H56 V30 H4 V18 Z" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="16" cy="31" r="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="44" cy="31" r="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+              </g>
+              <!-- Cute Car 2 -->
+              <g transform="translate(116, 34)">
+                <path d="M10 18 L16 6 H40 L46 18 H54 V30 H4 V18 Z" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="15" cy="31" r="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="43" cy="31" r="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+              </g>
+              <!-- Cute Truck -->
+              <g transform="translate(46, 78)">
+                <rect x="4" y="6" width="34" height="22" rx="3" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+                <path d="M38 12 H50 L54 20 V28 H38 Z" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="15" cy="29" r="5.5" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="44" cy="29" r="5.5" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+              </g>
+              <!-- Cute Van -->
+              <g transform="translate(116, 78)">
+                <rect x="6" y="6" width="46" height="22" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="16" cy="29" r="5.5" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                <circle cx="42" cy="29" r="5.5" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+              </g>
+              <!-- 6 Paint Pots Row -->
+              <circle cx="48" cy="130" r="8.5" fill="#1F2937"/>
+              <circle cx="72" cy="130" r="8.5" fill="#FACC15"/>
+              <circle cx="96" cy="130" r="8.5" fill="#EF4444"/>
+              <circle cx="120" cy="130" r="8.5" fill="#16A34A"/>
+              <circle cx="144" cy="130" r="8.5" fill="#2563EB"/>
+              <circle cx="168" cy="130" r="8.5" fill="#EC4899"/>
+            </svg>`;
+        default: // party-pack
+          return `
+            <svg viewBox="0 0 220 170" class="w-full h-44" fill="none">
+              <!-- Pack 1 -->
+              <g transform="translate(22, 18) rotate(-4)">
+                <rect x="0" y="0" width="82" height="128" rx="12" fill="#FFFFFF" stroke="#F472B6" stroke-width="2.5"/>
+                <circle cx="41" cy="52" r="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                <circle cx="28" cy="36" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                <circle cx="54" cy="36" r="7" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                <circle cx="24" cy="102" r="8" fill="#EC4899"/>
+                <circle cx="42" cy="102" r="8" fill="#FACC15"/>
+                <circle cx="60" cy="102" r="8" fill="#3B82F6"/>
+              </g>
+              <!-- Pack 2 -->
+              <g transform="translate(114, 14) rotate(4)">
+                <rect x="0" y="0" width="82" height="128" rx="12" fill="#FFFFFF" stroke="#FBBF24" stroke-width="2.5"/>
+                <path d="M41 32 C26 32 18 44 21 58 C24 66 31 70 41 70 C51 70 58 66 61 58 C64 44 56 32 41 32 Z" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+                <circle cx="24" cy="102" r="8" fill="#10B981"/>
+                <circle cx="42" cy="102" r="8" fill="#F43F5E"/>
+                <circle cx="60" cy="102" r="8" fill="#8B5CF6"/>
+              </g>
+            </svg>`;
+      }
+    }
+
+    // Application State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let cart = JSON.parse(localStorage.getItem('pixiepop_cart')) || [];
+    let currentQvProduct = null;
+    let currentQvVariant = '';
+    let currentQvQty = 1;
+    let generatedOrderId = '';
+
+    // Format Rupees
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    // Render Product Visual (Supports either real image URL or custom SVG)
+    function renderProductMedia(product) {
+      if (product.image && product.image.trim() !== '') {
+        return `<img src="${product.image}" alt="${product.title}" class="w-full h-44 object-cover rounded-2xl" />`;
+      }
+      return getKitSVG(product.svgType);
+    }
+
+    // Render Product Catalog Grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const notice = document.getElementById('filter-notice');
+      const noticeText = document.getElementById('filter-notice-text');
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = p.title.toLowerCase().includes(q) ||
+                            p.includes.toLowerCase().includes(q) ||
+                            p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (activeCategory !== 'All' || searchQuery.trim() !== '') {
+        notice.classList.remove('hidden');
+        noticeText.textContent = `Showing ${filtered.length} kit${filtered.length === 1 ? '' : 's'} ${activeCategory !== 'All' ? `in ${activeCategory}` : ''} ${searchQuery ? `for "${searchQuery}"` : ''}`;
+      } else {
+        notice.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-3xl border-2 border-pink-100 hover:border-pink-300 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between animate-pop">
+          <div>
+            <!-- Top Illustration Box -->
+            <div onclick="openQuickView(${p.id})" class="relative bg-gradient-to-b from-pink-50/90 to-amber-50/40 p-4 cursor-pointer">
+              ${renderProductMedia(p)}
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${
+                p.price > FREE_DELIVERY_MIN 
+                  ? 'bg-emerald-500 text-white' 
+                  : 'bg-pink-500 text-white'
+              }">
+                ${p.tag}
+              </span>
+              <button 
+                type="button"
+                aria-label="Quick view ${p.title}"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 text-pixie-plum text-xs font-bold shadow-sm border border-pink-100 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition"
+              >
+                <i class="fa-regular fa-eye mr-1 text-pink-500"></i> Details
+              </button>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-500">${p.category}</span>
+              <h3 onclick="openQuickView(${p.id})" class="font-display font-bold text-lg text-pixie-plum mt-0.5 cursor-pointer group-hover:text-pink-600 transition">
+                ${p.title}
+              </h3>
+              <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">
+                ${p.includes}
+              </p>
+
+              <div class="mt-3.5 flex items-baseline gap-2">
+                <span class="font-display font-bold text-xl text-pixie-plum">${formatINR(p.price)}</span>
+                <span class="text-xs text-stone-400 line-through">${formatINR(p.oldPrice)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Buttons -->
+          <div class="px-5 pb-5 pt-1 flex items-center gap-2">
+            <button 
+              onclick="addToCart(${p.id}, '${p.variants[0]}', 1)"
+              class="flex-1 py-3 px-4 rounded-2xl bg-pink-500 hover:bg-pink-600 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-solid fa-plus text-xs"></i>
+              <span>Add to Cart</span>
+            </button>
+            <button 
+              onclick="openQuickView(${p.id})"
+              aria-label="Inspect kit"
+              class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200/70 transition"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter & Search Handlers
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-pink-500 text-white shadow-sm';
+        } else {
+          btn.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-white text-stone-600 border border-pink-200 hover:border-pink-400';
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      setCategory('All');
+    }
+
+    // Quick-View Modal Logic
+    function openQuickView(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+
+      currentQvProduct = p;
+      currentQvVariant = p.variants[0];
+      currentQvQty = 1;
+
+      document.getElementById('qv-visual').innerHTML = renderProductMedia(p);
+      document.getElementById('qv-tag').textContent = p.tag;
+      document.getElementById('qv-category').textContent = p.category;
+      document.getElementById('qv-title').textContent = p.title;
+      document.getElementById('qv-price').textContent = formatINR(p.price);
+      document.getElementById('qv-old-price').textContent = formatINR(p.oldPrice);
+      document.getElementById('qv-includes').textContent = p.includes;
+      document.getElementById('qv-qty').textContent = 1;
+
+      renderQvVariants();
+
+      document.getElementById('qv-add-btn').onclick = () => {
+        addToCart(p.id, currentQvVariant, currentQvQty);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderQvVariants() {
+      const container = document.getElementById('qv-variants');
+      container.innerHTML = currentQvProduct.variants.map(v => {
+        const selected = v === currentQvVariant;
+        return `
+          <button 
+            type="button"
+            onclick="selectQvVariant('${v}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              selected 
+                ? 'border-pink-500 bg-pink-50 text-pink-700' 
+                : 'border-stone-200 bg-white text-stone-600 hover:border-pink-300'
+            }"
+          >
+            ${v}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectQvVariant(v) {
+      currentQvVariant = v;
+      renderQvVariants();
+    }
+
+    function updateQvQty(delta) {
+      currentQvQty = Math.max(1, currentQvQty + delta);
+      document.getElementById('qv-qty').textContent = currentQvQty;
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Shopping Cart Logic
+    function saveCart() {
+      localStorage.setItem('pixiepop_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(productId, variant, qty = 1) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      const idx = cart.findIndex(item => item.id === productId && item.variant === variant);
+      if (idx > -1) {
+        cart[idx].qty += qty;
+      } else {
+        cart.push({
+          id: p.id,
+          title: p.title,
+          price: p.price,
+          svgType: p.svgType,
+          image: p.image,
+          variant: variant,
+          qty: qty
+        });
+      }
+
+      saveCart();
+      showToast(`Added "${p.title}" to your cart!`);
+    }
+
+    function updateItemQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const isFreeDelivery = subtotal > FREE_DELIVERY_MIN; // Strictly above ₹299
+
+      // Update Badges
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 200);
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      // Update Dynamic Free Delivery Progress Bar
+      const banner = document.getElementById('shipping-banner');
+      const msg = document.getElementById('shipping-msg');
+      const bar = document.getElementById('shipping-bar');
+
+      if (isFreeDelivery) {
+        banner.className = 'px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 transition-colors';
+        msg.className = 'text-xs font-bold text-emerald-800 mb-1.5';
+        msg.innerHTML = '🎉 Yay! You unlocked <strong>FREE Delivery</strong> (Order above ₹299)!';
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+        bar.style.width = '100%';
+      } else {
+        banner.className = 'px-5 py-3.5 bg-amber-50 border-b border-amber-200/70 transition-colors';
+        msg.className = 'text-xs font-bold text-amber-900 mb-1.5';
+        // Need at least ₹300 (strictly > ₹299)
+        const needed = (FREE_DELIVERY_MIN + 1) - subtotal;
+        const pct = Math.min(98, Math.round((subtotal / (FREE_DELIVERY_MIN + 1)) * 100));
+        msg.innerHTML = `Add <strong>${formatINR(needed)}</strong> more for <strong>FREE Delivery</strong> (above ₹299)!`;
+        bar.className = 'h-full bg-pink-500 rounded-full transition-all duration-300';
+        bar.style.width = `${pct}%`;
+      }
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="text-5xl mb-3">🧸</div>
+            <h4 class="font-display font-bold text-lg text-pixie-plum">Your Pixie Cart is empty</h4>
+            <p class="text-xs text-stone-500 mt-1 max-w-xs">Add a cute DIY plaster painting kit starting at ₹99!</p>
+            <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-pink-500 text-white text-xs font-bold hover:bg-pink-600 transition">
+              Browse Kits
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 bg-pink-50/60 p-3 rounded-2xl border border-pink-100">
+          <div class="w-16 h-16 rounded-xl bg-white border border-pink-100 p-1 shrink-0 flex items-center justify-center overflow-hidden">
+            ${item.image ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover rounded-lg"/>` : getKitSVG(item.svgType)}
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display font-bold text-pixie-plum text-sm leading-tight truncate">${item.title}</h4>
+                <button onclick="removeItem(${idx})" aria-label="Remove item" class="text-stone-400 hover:text-rose-500 text-xs p-0.5">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+              <span class="text-[11px] text-stone-500 block mt-0.5">${item.variant}</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-display font-bold text-sm text-pixie-plum">${formatINR(item.price * item.qty)}</span>
+              <div class="inline-flex items-center bg-white border border-pink-200 rounded-lg">
+                <button onclick="updateItemQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-stone-700 font-bold text-xs">−</button>
+                <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+                <button onclick="updateItemQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-stone-700 font-bold text-xs">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-total').textContent = formatINR(subtotal);
+
+      const deliveryNote = document.getElementById('cart-delivery-note');
+      if (isFreeDelivery) {
+        deliveryNote.textContent = 'FREE Delivery 🎉';
+        deliveryNote.className = 'font-bold text-right text-emerald-600';
+      } else {
+        deliveryNote.textContent = 'As per distance (confirmed on WhatsApp)';
+        deliveryNote.className = 'font-bold text-right text-amber-700 text-xs';
+      }
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // Checkout & Direct WhatsApp Ordering
+    function openCheckout() {
+      if (cart.length === 0) return;
+      toggleCart(false);
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const isFreeDelivery = subtotal > FREE_DELIVERY_MIN;
+      generatedOrderId = 'PP-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('checkout-order-id').textContent = `Order #${generatedOrderId}`;
+      document.getElementById('checkout-items-list').innerHTML = cart.map(item => `
+        <div class="flex justify-between">
+          <span class="truncate pr-2">${item.qty}× ${item.title} (${item.variant})</span>
+          <span class="font-bold shrink-0">${formatINR(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkout-subtotal').textContent = formatINR(subtotal);
+      const deliveryEl = document.getElementById('checkout-delivery');
+      if (isFreeDelivery) {
+        deliveryEl.textContent = 'FREE Delivery (Above ₹299)';
+        deliveryEl.className = 'font-bold text-emerald-600';
+      } else {
+        deliveryEl.textContent = 'As per distance';
+        deliveryEl.className = 'font-bold text-amber-700';
+      }
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function buildFormattedOrderText() {
+      const name = document.getElementById('cust-name').value.trim() || 'Customer';
+      const phone = document.getElementById('cust-phone').value.trim() || 'Not provided';
+      const address = document.getElementById('cust-address').value.trim() || 'Will share on chat';
+      const payment = document.querySelector('input[name="payment-mode"]:checked').value;
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const isFreeDelivery = subtotal > FREE_DELIVERY_MIN;
+      const deliveryLine = isFreeDelivery ? 'FREE (Order above ₹299)' : 'As per distance';
+
+      const itemsText = cart.map((item, idx) =>
+        `${idx + 1}. ${item.title} (${item.variant}) x ${item.qty} = ${formatINR(item.price * item.qty)}`
+      ).join('\n');
+
+      return `✨ *NEW ORDER - PIXIE POP* ✨\n` +
+             `Order ID: #${generatedOrderId}\n` +
+             `-------------------------\n` +
+             `*Kits Ordered:*\n${itemsText}\n` +
+             `-------------------------\n` +
+             `*Items Subtotal:* ${formatINR(subtotal)}\n` +
+             `*Delivery Charge:* ${deliveryLine}\n` +
+             `*Payment Mode:* ${payment}\n\n` +
+             `*Customer Details:*\n` +
+             `Name: ${name}\n` +
+             `Phone: ${phone}\n` +
+             `Address: ${address}`;
+    }
+
+    function submitWhatsAppOrder(event) {
+      event.preventDefault();
+      const rawText = buildFormattedOrderText();
+      const encodedText = encodeURIComponent(rawText);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+
+      window.open(waUrl, '_blank', 'noopener');
+      showToast('Opening WhatsApp to send your order!');
+    }
+
+    function copyOrderDetails() {
+      const rawText = buildFormattedOrderText();
+      const textarea = document.createElement('textarea');
+      textarea.value = rawText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order summary copied! Paste it in WhatsApp or Instagram DM.');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast Utility
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickView();
+        closeCheckout();
+        toggleCart(false);
+      }
+    });
+
+    // Initialize Storefront
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
+```
